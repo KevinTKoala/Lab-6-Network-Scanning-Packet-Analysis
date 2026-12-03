@@ -47,3 +47,21 @@ My Lab 6 Findings and report on Network Scanning &amp; Packet Analysis
 * Inspected an ICMP Echo Reply (`Type: 0`, `Code: 0`, `172.24.20.31 -> 171.64.20.62`) containing a 28-byte ASCII payload (`E5`):
   ```text
   U1VDVEYyMDIze2FpX2lzX2Nvb2x9
+
+Plaintext: SUCTF2023{ai_is_cool}
+
+The FTP Session & URL Extraction packet2.pcap
+
+Inspected the FTP control exchange between 172.24.20.31 and 171.64.20.62 (E6), which switched to binary transfer (200 Type is set), checked SIZE global_thermonuclear_war.gamerules.txt (213 29), entered passive mode (227 Entering Passive Mode (171,64,20,62,147,65)), retrieved global_thermonuclear_war.gamerules.txt (RETR -> 226 Transfer complete), checked timestamp MDTM (213 20230924192313), and closed with QUIT / 221 Logout.
+
+Extracted https://tinyurl.com/yr5zprz4 from packet2.pcap using strings packet2.pcap | grep -i tinyurl (E6).
+
+Redirect Chain & 12-Glyph Artifact
+Checked curl -sIL https://tinyurl.com/yr5zprz4 (E7), which returned an HTTP/2 301 redirect to:
+[https://docs.google.com/document/d/1C_Poetm93Mxbb0pZxbBB0z0b1881x_LxRlthacLYbuc/edit?usp=share_link](https://docs.google.com/document/d/1C_Poetm93Mxbb0pZxbBB0z0b1881x_LxRlthacLYbuc/edit?usp=share_link)
+
+Captured the HTTP/2 200 response headers for the Google Doc (E8) and viewed the linked document titled Club Tux (E9), which contains the 12-glyph sequence (□, circle-in-partial-box, boxed ×, ┘, └, ⊓, ┌, boxed ×, ┘, ┘, circle-in-partial-box, ┘).
+
+Symbol Observations & Decoding Status:
+The 12-glyph sequence (WhatsApp Image 2026-12-04 at 1.40.48 AM.jpeg / E9) includes repeated glyphs at positions 4, 9, 10, 12 (┘, doubled at 9–10), 2 and 11 (circle-in-partial-box), and 3 and 8 (boxed ×). While corner or arch shapes resemble Pigpen style primitives, several enclosed and circular glyphs differ from a standard Pigpen grid, and no standalone cipher key table was included in the captured files or document view so any letter mapping remains unverified without the corresponding key.
+
